@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "foilcheck"
 version = "0.1.0"
 description = "Create Harbor tasks from a one-page brief, and check that their graders can be trusted"
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Cristofer Stalin Motoche Monar" }]
