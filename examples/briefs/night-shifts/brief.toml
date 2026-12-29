@@ -1,0 +1,45 @@
+name = "foilcheck-examples/night-shifts"
+description = "Hours worked by the crews of an invented bakery, from its time clock"
+
+# Files for the agent. Each one goes to /app/data/.
+data = ["shifts.csv"]
+
+# The request. The format of the answer and the tolerances are added below this text.
+ask = """
+`/app/data/shifts.csv` comes from the time clock of a bakery in Chicago and covers four weeks of \
+2026, one row per shift. `clock_in` and `clock_out` are the date and the time that the clock on \
+the wall showed. When `clock_out` is empty, somebody forgot to clock out.
+
+Leave out the shifts without a `clock_out`. For all the others together, report how many there \
+are and how many hours people worked in them.
+"""
+
+# The reference solution.
+reference = "utc.py"
+
+# The answer that the grader compares with, in the format of the output.
+answer = "answer.json"
+
+# A wrong method that looks right, and why it does.
+trap = """
+The clocks went from 2:00 to 3:00 on 8 March, so the night crew worked an hour less than the \
+clock times suggest. Adding the time zone to both times looks like the cure, but Python ignores \
+the zone when it subtracts two times that have the same one."""
+
+[foils]
+same-zone = "same_zone.py"
+
+# Other right methods, which the grader must also accept.
+[alternatives]
+skipped-hour = "skipped_hour.py"
+
+[output]
+path = "/app/totals.json"
+
+[output.fields.shifts]
+means = "how many shifts have a `clock_out`"
+within = "exact"
+
+[output.fields.hours]
+means = "the hours worked in those shifts"
+within = 0.01

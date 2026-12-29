@@ -1,0 +1,51 @@
+name = "foilcheck-examples/parcel-carriers"
+description = "How punctual three invented carriers are, once they are compared on the same routes"
+
+# Files for the agent. Each one goes to /app/data/.
+data = ["orders.csv"]
+
+# The request. The format of the answer and the tolerances are added below this text.
+ask = """
+`/app/data/orders.csv` lists the parcels that an online shop sent in the autumn of 2026: the \
+carrier, the zone of the address, the promised date and the date of delivery. A parcel is on time \
+if it arrived on the promised date or earlier.
+
+The shop wants to know which carrier is the most punctual, but each one had its own mix of zones. \
+For each carrier, report how many parcels it delivered, and the on-time rate it would have had \
+with the mix of zones of all the parcels together and its own rate in each zone.
+"""
+
+# The reference solution.
+reference = "same_mix.py"
+
+# The answer that the grader compares with, in the format of the output.
+answer = "answer.csv"
+
+# Wrong methods that look right, and why they do.
+trap = """
+Cedar is the most punctual carrier in every zone, and Alder the least. But Alder had the easy city \
+routes, so its raw rate is the best of the three and Cedar's is the worst (Simpson's paradox)."""
+
+[foils]
+raw-rates = "raw_rates.py"
+equal-zones = "equal_zones.py"
+
+# Other right methods, which the grader must also accept.
+[alternatives]
+weighted-orders = "weigh_orders.py"
+
+[output]
+path = "/app/carriers.csv"
+one_row_per = "carrier"
+
+[output.fields.carrier]
+means = "the name of the carrier, as in the data"
+within = "exact"
+
+[output.fields.orders]
+means = "how many parcels it delivered"
+within = "exact"
+
+[output.fields.on_time_rate]
+means = "that on-time rate, as a fraction between 0 and 1"
+within = 0.001

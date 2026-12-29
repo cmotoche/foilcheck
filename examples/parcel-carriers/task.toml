@@ -1,0 +1,17 @@
+schema_version = "1.4"
+artifacts = ["/app/carriers.csv"]
+
+[task]
+name = "foilcheck-examples/parcel-carriers"
+version = "1.0.0"
+description = "How punctual three invented carriers are, once they are compared on the same routes"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[environment]
+build_timeout_sec = 600.0
