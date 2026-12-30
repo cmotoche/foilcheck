@@ -12,6 +12,13 @@ from foilcheck.harbor import Harbor
 EXAMPLES = Path(__file__).parents[1] / "examples"
 
 
+@pytest.fixture(autouse=True)
+def no_docker(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch):
+    """Without the mark `harbor`, a test must also pass on a machine that has no Docker."""
+    if not request.node.get_closest_marker("harbor"):
+        monkeypatch.setenv("DOCKER_HOST", "tcp://127.0.0.1:1")
+
+
 @pytest.fixture(params=["local", pytest.param("harbor", marks=pytest.mark.harbor)])
 def harbor(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch):
     """Every test that asks for this runs twice, but only `pytest -m harbor` needs Docker."""

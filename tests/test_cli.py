@@ -15,6 +15,7 @@ NIGHT = EXAMPLES / "night-shifts"
 
 @pytest.fixture(autouse=True)
 def no_containers(monkeypatch):
+    local.install(monkeypatch.setattr)
     monkeypatch.setattr(cli, "Harbor", lambda *arguments: local.LocalHarbor())
 
 
@@ -57,7 +58,6 @@ def test_a_file_in_another_encoding(capsys, example, name):
 
 
 def test_a_file_name_that_is_not_utf_8(capsys, monkeypatch):
-    local.install(monkeypatch.setattr)
     files = {os.fsdecode(b"/app/caf\xe9.txt"): b"It took 10126.9167 hours."}
     monkeypatch.setattr(image, "added_files", lambda name, base: files.items())
     assert cli.main(["leaks", str(NIGHT)]) == 1
