@@ -119,7 +119,7 @@ In December 2026, none of their READMEs mentions a search for rounded copies of 
 
 ## How it was made
 
-The idea of the kit and the order of the work are mine. Claude Code, the coding agent by Anthropic, proposed the four commands, the name and the license, and I chose them from its options. It also built the tasks, the commands, the tests and these pages, and the commits name Claude as co-author. Other Claude agents, which had not written the code, then reviewed it in several rounds and confirmed more than 90 faults. They are fixed, and each one has a test. Nobody has reviewed the last fixes. The history here starts from the finished version, so it does not show that work.
+The idea of the kit and the order of the work are mine. Claude Code, the coding agent by Anthropic, proposed the four commands, the name and the license, and I chose them from its options. It also built the tasks, the commands, the tests and these pages, and the commits name Claude as co-author. I audited the code. Other Claude agents, which had not written it, also reviewed it in several rounds and confirmed more than 90 faults. They are fixed, and each one has a test. Those agents did not review the last fixes. The history here starts from the finished version, so it does not show that work.
 
 foilcheck is an independent project. It uses the public task format of Harbor and has no relation to Harbor, Terminal-Bench or Terminal-Bench-Science. The two example tasks were not submitted to any benchmark.
 
